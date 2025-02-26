@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install package
+        run: pip install .
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Build distributions
+        run: |
+          python -m pip install build
+          python -m build
+      - name: Build source archives
+        run: |
+          git archive --format=zip --prefix=paymentpage-sdk-python-${GITHUB_REF_NAME}/ -o paymentpage-sdk-python-${GITHUB_REF_NAME}.zip HEAD
+          git archive --format=tar.gz --prefix=paymentpage-sdk-python-${GITHUB_REF_NAME}/ -o paymentpage-sdk-python-${GITHUB_REF_NAME}.tar.gz HEAD
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz \
+            paymentpage-sdk-python-${GITHUB_REF_NAME}.zip \
+            paymentpage-sdk-python-${GITHUB_REF_NAME}.tar.gz \
+            --title "$GITHUB_REF_NAME" --generate-notes
