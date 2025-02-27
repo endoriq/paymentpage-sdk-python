@@ -1,5 +1,8 @@
 # Endoriq Python SDK for Payment Page
 
+[![CI](https://github.com/endoriq/paymentpage-sdk-python/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/endoriq/paymentpage-sdk-python/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/endoriq/paymentpage-sdk-python)](https://github.com/endoriq/paymentpage-sdk-python/releases)
+
 This is a set of libraries in the Python language to ease integration of your service
 with the Endoriq Payment Page.
 
