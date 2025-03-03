@@ -1,7 +1,7 @@
 import base64
-from os import urandom
 from Crypto.Cipher import AES
 from Crypto import Random
+
 
 class AESCipher(object):
 

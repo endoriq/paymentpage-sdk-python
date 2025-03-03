@@ -32,7 +32,7 @@ class Gate(object):
         self.__signatureHandler = SignatureHandler(secret)
         self.__paymentPageUrlBuilder = PaymentPage(self.__signatureHandler)
 
-    def get_purchase_payment_page_url(self, base_url: str, payment: Payment, encryption_key: str ='') -> str:
+    def get_purchase_payment_page_url(self, base_url: str, payment: Payment, encryption_key: str = '') -> str:
         """
         Get URL for purchase payment page
 
